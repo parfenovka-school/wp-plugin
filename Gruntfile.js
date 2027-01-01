@@ -3,8 +3,9 @@ module.exports = function(grunt) {
 		gc = {
 			default: [
 				"clean:all",
+				"copy",
 				"concat",
-				"uglify",
+				"terser",
 				"less",
 				"autoprefixer",
 				"group_css_media_queries",
@@ -28,6 +29,14 @@ module.exports = function(grunt) {
 				'parfenovka/css/',
 				'test/'
 			]
+		},
+		copy: {
+			main: {
+				expand: true,
+				cwd: 'src/bvi',
+				src: '**',
+				dest: 'parfenovka/bvi/',
+			},
 		},
 		concat: {
 			options: {
@@ -61,7 +70,7 @@ module.exports = function(grunt) {
 				dest: 'test/css/jquery.fancybox.css'
 			}
 		},
-		uglify: {
+		terser: {
 			options: {
 				sourceMap: false,
 				compress: {

@@ -7,13 +7,13 @@ if ( ! defined( 'WPINC' ) ) {
 class WpRunClass {
 	static function init() {
 		// Увеличение массы загружаемого файла
-		@ini_set( 'upload_max_size' , '20MB' );
+		@ini_set( 'upload_max_filesize' , '20MB' );
 		@ini_set( 'post_max_size'   , '25MB' );
 		@ini_set( 'memory_limit'    , '30MB' );
 		
 		// Отключение обновления тем
 		remove_action('load-update-core.php', 'wp_update_themes');
-		add_filter('pre_site_transient_update_themes', create_function('$a', "return null;"));
+		add_filter('pre_site_transient_update_themes', function() {return null;});
 		wp_clear_scheduled_hook('wp_update_themes');
 		
 		// Отключаем сообщение о выводе объектного кеша

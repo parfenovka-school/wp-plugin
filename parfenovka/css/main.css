@@ -156,6 +156,14 @@ figure.wp-block-gallery.has-nested-images {
   clear: both;
 }
 
+a.btn.bvi-open {
+  background-color: #e05b3a;
+  color: #fff;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  padding: 10px 20px;
+}
+
 @media (max-width: 600px) {
   :root {
     --gallery-column: 100%;

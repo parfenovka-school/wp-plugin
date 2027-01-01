@@ -12,6 +12,20 @@ class RegisterStyleScript {
 	static function add_theme_scripts() {
 		$url = site_url('/wp-content/plugins/parfenovka', '');
 		wp_enqueue_style (
+			'button-visually-impaired',
+			$url . '/bvi/css/bvi.min.css',
+			false,
+			'1.0.0',
+			'all'
+		);
+		wp_enqueue_script(
+			'button-visually-impaired',
+			$url . '/bvi/js/bvi.min.js',
+			array(),
+			'1.0.0',
+			true
+		);
+		wp_enqueue_style (
 			'fancybox',
 			$url . '/css/jquery.fancybox.min.css',
 			false,

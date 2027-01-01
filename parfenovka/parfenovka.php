@@ -35,11 +35,6 @@ function deactivate_parfenovka() {
 register_activation_hook( __FILE__, 'activate_parfenovka' );
 register_deactivation_hook( __FILE__, 'deactivate_parfenovka' );
 
-/**
- * The core plugin class that is used to define internationalization,
- * admin-specific hooks, and public-facing site hooks.
- */
-
 if ( ! function_exists( 'twentyfourteen_posted_on' ) ) :
 	/**
 	 * Print HTML with meta information for the current post-date/time and author.
@@ -65,7 +60,7 @@ function site_name() {
 	return get_bloginfo( 'name' );
 }
 
-function wpschool_insert_header() {
+function parfenovka_insert_header() {
 ?>
 		<link rel="icon" type="image/x-icon" href="/favicon.ico">
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -77,62 +72,52 @@ function wpschool_insert_header() {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 		<link rel="apple-touch-icon" sizes="192x192" href="/android-chrome-192x192.png">
 		<link rel="manifest" href="/site.webmanifest">
+		<link rel="stylesheet" type="text/css" href="/wp-content/bvi/css/bvi.min.css">
 <?php
 }
 
-function run_parfenovka() {
-	function parfenovka_admin_footer () {
-		$site_title = get_bloginfo( 'name' );
-		$footer_text = array(
-			'GitHub:&nbsp;<a href="https://github.com/parfenovka-school" target="_blank">https://github.com/parfenovka-school</a>',
-			'Поддержка:&nbsp;<a href="https://t.me/ProjectSoft" target="_blank">ProjectSoft</a> aka Чернышёв Андрей',
-			'Тел.:&nbsp;<a href="tel:+79376445464" target="_blank">+7(937)644-54-64</a>',
-			'Email:&nbsp;<a href="mailto:projectsoft2009@yandex.ru?subject=Проблемы с сайтом ' . site_name() . '">projectsoft2009@yandex.ru</a>'
-		);
-		return implode( ' 🛠 ', $footer_text);
-	}
-	 
-	add_filter('admin_footer_text', 'parfenovka_admin_footer');
+function parfenovka_admin_footer () {
+	$site_title = get_bloginfo( 'name' );
+	$footer_text = array(
+		'GitHub:&nbsp;<a href="https://github.com/parfenovka-school" target="_blank">https://github.com/parfenovka-school</a>',
+		'Поддержка:&nbsp;<a href="https://t.me/ProjectSoft" target="_blank">ProjectSoft</a> aka Чернышёв Андрей',
+		'Тел.:&nbsp;<a href="tel:+79376445464" target="_blank">+7(937)644-54-64</a>',
+		'Email:&nbsp;<a href="mailto:projectsoft2009@yandex.ru?subject=Проблемы с сайтом ' . site_name() . '">projectsoft2009@yandex.ru</a>'
+	);
+	return implode( ' 🛠 ', $footer_text);
+}
 
+function run_parfenovka() {
+	add_filter('admin_footer_text', 'parfenovka_admin_footer');
+	//
+	remove_action('admin_print_scripts', 'print_emoji_detection_script');
+	remove_action('admin_print_styles', 'print_emoji_styles');
 	//
 	remove_action( 'do_feed_rdf',  'do_feed_rdf',  10, 1 );
 	remove_action( 'do_feed_rss',  'do_feed_rss',  10, 1 );
-	// remove_action( 'do_feed_rss2', 'do_feed_rss2', 10, 1 );
 	remove_action( 'do_feed_atom', 'do_feed_atom', 10, 1 );
-	
-	//add_filter('get_site_icon_url', function() {
-	//	return false;
-	//});
-	
-	//
 	add_action( 'wp', function(){
 		remove_action('wp_head', 'parent_post_rel_link', 10, 0); // prev link
 		remove_action('wp_head', 'start_post_rel_link', 10, 0); // start link
 		remove_action('wp_head', 'wp_generator');
 		remove_action('wp_head', 'feed_links_extra', 3);
-		// remove_action('wp_head', 'feed_links', 2);
 		remove_action('wp_head', 'rsd_link');
-
 		remove_action('wp_head', 'wlwmanifest_link');
 		remove_action('wp_head', 'index_rel_link');
 		remove_action('wp_head', 'adjacent_posts_rel_link', 10, 0);
 		remove_action('wp_head', 'wp_oembed_add_discovery_links');
-
 		remove_action('wp_head', 'rel_canonical');
 		remove_action('wp_head', 'rest_output_link_wp_head');
-
 		// Emoji
 		remove_action('wp_print_styles', 'print_emoji_styles');
-		remove_action('admin_print_scripts', 'print_emoji_detection_script');
-		remove_action('admin_print_styles', 'print_emoji_styles');
 		// remove_action('template_redirect', 'rest_output_link_header', 11, 0);
 		remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
 		remove_filter('the_content_feed', 'wp_staticize_emoji');
 		remove_filter('comment_text_rss', 'wp_staticize_emoji');
 	});
 
-	add_action( 'wp_head', 'wpschool_insert_header', 100 );
-	add_action( 'admin_head', 'wpschool_insert_header', 100 );
+	add_action( 'wp_head', 'parfenovka_insert_header', 100 );
+	add_action( 'admin_head', 'parfenovka_insert_header', 100 );
 	//
 	require_once(dirname(__FILE__) . '/Video.php');
 	require_once(dirname(__FILE__) . '/WpRunClass.php');
@@ -142,32 +127,6 @@ function run_parfenovka() {
 	require_once(dirname(__FILE__) . '/VideoShortCode.php');
 	require_once(dirname(__FILE__) . '/WpEmbededRun.php');
 	require_once(dirname(__FILE__) . '/WpBashBoardWidgets.php');
-	
 }
 
-
-
-/**
- * No-op WP_Site_Health class.
- */
-/*
-class WP_Site_Health
-{
-    public function __construct() {}
-
-    public static function get_instance() {}
-}
-*/
 run_parfenovka();
-
-
-
-// Собственный RSS
-// add_action('init', 'customRSS');
-// function customRSS(){
-// 	add_feed('rssfeed', 'customRSSFunc');
-// }
-// function customRSSFunc(){
-// 	// load_template( dirname( __FILE__ ) . '/rss.php' );
-// 	include(dirname( __FILE__ ) . '/rss.php');
-// }

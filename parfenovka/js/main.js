@@ -116,4 +116,21 @@
 			}
 		}
 	});
+	document.addEventListener('DOMContentLoaded', function () {
+		new isvek.Bvi({
+			target: '.bvi-open',
+			theme: 'white',
+			fontFamily: 'arial',
+			fontSize: 16,
+			letterSpacing: 'normal',
+			lineHeight: 'normal',
+			images: 'true',
+			speech: false,
+			panelFixed: true,
+			panelHide: false,
+			reload: false,
+			lang: 'ru-RU',
+			copyright: false
+		});
+	});
 }(jQuery));
