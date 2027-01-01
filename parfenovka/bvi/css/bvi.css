@@ -117,9 +117,9 @@ html body .bvi-panel .bvi-link {
   -moz-user-select: none;
   user-select: none;
   background-color: var(--bvi-link-bg, var(--bvi-site-bg)) !important;
-  border: var(--bvi-link-border-width, 0.125rem) solid var(--bvi-link-border-color, var(--bvi-site-color)) !important;
+  border: var(--bvi-link-border-width, 0.025rem) solid var(--bvi-link-border-color, var(--bvi-site-color)) !important;
   padding: var(--bvi-link-padding, 0.375rem 0.75rem);
-  border-radius: var(--bvi-link-radius, 1rem);
+  border-radius: var(--bvi-link-radius, 0rem);
   position: relative;
   font-weight: bold;
   transition: none;
@@ -139,7 +139,7 @@ html body .bvi-panel .bvi-link:hover, html body .bvi-panel .bvi-link:focus {
 }
 html body .bvi-panel .bvi-link:focus-visible {
   outline: var(--bvi-link-focus-width, 0.1875rem) solid var(--bvi-panel-color, var(--bvi-site-color)) !important;
-  outline-offset: var(--bvi-link-focus-offset, 0.125rem) !important;
+  outline-offset: var(--bvi-link-focus-offset, 0.025rem) !important;
 }
 html body .bvi-panel .bvi-link.active {
   transition: none;
@@ -149,7 +149,7 @@ html body .bvi-panel .bvi-link.active {
   border-color: var(--bvi-link-active-border-color, var(--bvi-site-color)) !important;
   --bvi-link-ring: var(--bvi-panel-contrast-color, var(--bvi-site-bg));
   --bvi-link-halo: var(--bvi-panel-accent, var(--bvi-site-color));
-  box-shadow: inset 0 0 0 var(--bvi-link-active-inner-ring-width, 0.125rem) var(--bvi-link-ring);
+  box-shadow: inset 0 0 0 var(--bvi-link-active-inner-ring-width, 0.025rem) var(--bvi-link-ring);
 }
 html body .bvi-panel .bvi-link.bvi-theme-white {
   background-color: var(--bvi-theme-white-bg, #fff) !important;
@@ -225,10 +225,10 @@ html body .bvi-panel .bvi-link.bvi-theme-green.active {
 
 @keyframes bvi-link-pulse {
   from {
-    box-shadow: inset 0 0 0 var(--bvi-link-active-inner-ring-width, 0.125rem) var(--bvi-link-ring), 0 0 0 0 color-mix(in oklch, var(--bvi-link-halo) 45%, transparent);
+    box-shadow: inset 0 0 0 var(--bvi-link-active-inner-ring-width, 0.025rem) var(--bvi-link-ring), 0 0 0 0 color-mix(in oklch, var(--bvi-link-halo) 45%, transparent);
   }
   to {
-    box-shadow: inset 0 0 0 var(--bvi-link-active-inner-ring-width, 0.125rem) var(--bvi-link-ring), 0 0 0 0.5rem color-mix(in oklch, var(--bvi-link-halo) 0%, transparent);
+    box-shadow: inset 0 0 0 var(--bvi-link-active-inner-ring-width, 0.025rem) var(--bvi-link-ring), 0 0 0 0.5rem color-mix(in oklch, var(--bvi-link-halo) 0%, transparent);
   }
 }
 html body .bvi-panel .bvi-blocks {
@@ -295,7 +295,7 @@ html body .bvi-panel .bvi-select:hover {
 }
 html body .bvi-panel .bvi-select:focus-visible {
   outline: var(--bvi-link-focus-width, 0.1875rem) solid var(--bvi-panel-color, var(--bvi-site-color)) !important;
-  outline-offset: var(--bvi-link-focus-offset, 0.125rem) !important;
+  outline-offset: var(--bvi-link-focus-offset, 0.025rem) !important;
 }
 html body .bvi-panel .bvi-select:disabled {
   cursor: not-allowed;
@@ -438,7 +438,7 @@ html body .bvi-panel .bvi-modal .bvi-modal-content {
   background-color: var(--bvi-panel-contrast-color, var(--bvi-site-bg));
   background-clip: padding-box;
   border: var(--bvi-modal-border-width, 0.0625rem) solid var(--bvi-modal-border-color, var(--bvi-site-color));
-  border-radius: var(--bvi-modal-radius, 1rem);
+  border-radius: var(--bvi-modal-radius, 0rem);
   box-shadow: var(--bvi-modal-shadow, 0 1.5rem 3.5rem -0.5rem rgba(0, 0, 0, 0.4));
   outline: 0;
   max-height: 100%;
@@ -451,8 +451,8 @@ html body .bvi-panel .bvi-modal .bvi-modal-header {
   justify-content: space-between;
   padding: var(--bvi-modal-header-footer-padding, 1rem 1.25rem);
   border-bottom: var(--bvi-modal-border-width, 0.0625rem) solid var(--bvi-modal-divider-color, var(--bvi-site-color));
-  border-top-left-radius: calc(var(--bvi-modal-radius, 1rem) - var(--bvi-modal-border-width, 0.0625rem));
-  border-top-right-radius: calc(var(--bvi-modal-radius, 1rem) - var(--bvi-modal-border-width, 0.0625rem));
+  border-top-left-radius: calc(var(--bvi-modal-radius, 0rem) - var(--bvi-modal-border-width, 0.0625rem));
+  border-top-right-radius: calc(var(--bvi-modal-radius, 0rem) - var(--bvi-modal-border-width, 0.0625rem));
 }
 html body .bvi-panel .bvi-modal .bvi-modal-title {
   margin-top: 0;
@@ -498,8 +498,8 @@ html body .bvi-panel .bvi-modal .bvi-modal-footer {
   gap: var(--bvi-modal-footer-gap, 0.5rem);
   padding: var(--bvi-modal-header-footer-padding, 1rem 1.25rem);
   border-top: var(--bvi-modal-border-width, 0.0625rem) solid var(--bvi-modal-divider-color, var(--bvi-site-color));
-  border-bottom-right-radius: calc(var(--bvi-modal-radius, 1rem) - var(--bvi-modal-border-width, 0.0625rem));
-  border-bottom-left-radius: calc(var(--bvi-modal-radius, 1rem) - var(--bvi-modal-border-width, 0.0625rem));
+  border-bottom-right-radius: calc(var(--bvi-modal-radius, 0rem) - var(--bvi-modal-border-width, 0.0625rem));
+  border-bottom-left-radius: calc(var(--bvi-modal-radius, 0rem) - var(--bvi-modal-border-width, 0.0625rem));
 }
 html body .bvi-panel .bvi-modal .bvi-modal-close {
   float: right;
@@ -2980,9 +2980,9 @@ body .bvi-body .bvi-link {
   -moz-user-select: none;
   user-select: none;
   background-color: var(--bvi-link-bg, var(--bvi-site-bg)) !important;
-  border: var(--bvi-link-border-width, 0.125rem) solid var(--bvi-link-border-color, var(--bvi-site-color)) !important;
+  border: var(--bvi-link-border-width, 0.025rem) solid var(--bvi-link-border-color, var(--bvi-site-color)) !important;
   padding: var(--bvi-link-padding, 0.375rem 0.75rem);
-  border-radius: var(--bvi-link-radius, 1rem);
+  border-radius: var(--bvi-link-radius, 0rem);
   position: relative;
   transition: none;
 }
@@ -3114,12 +3114,12 @@ body .bvi-body .bvi-link.bvi-show {
   --bvi-link-active-border-color: var(--bvi-site-color);
   --bvi-link-min-size: 2.75rem;
   --bvi-link-font-size: 1rem;
-  --bvi-link-border-width: 0.125rem;
+  --bvi-link-border-width: 0.025rem;
   --bvi-link-padding: 0.375rem 0.75rem;
-  --bvi-link-radius: 1rem;
+  --bvi-link-radius: 0rem;
   --bvi-link-focus-width: 0.1875rem;
-  --bvi-link-focus-offset: 0.125rem;
-  --bvi-link-active-inner-ring-width: 0.125rem;
+  --bvi-link-focus-offset: 0.025rem;
+  --bvi-link-active-inner-ring-width: 0.025rem;
   --bvi-link-transition: background-color 0.15s ease-in-out;
   --bvi-link-active-duration: 0.35s;
   --bvi-link-active-easing: ease-out;
@@ -3145,7 +3145,7 @@ body .bvi-body .bvi-link.bvi-show {
   --bvi-modal-dialog-vertical-offset: 3.5rem;
   --bvi-modal-border-color: var(--bvi-site-color);
   --bvi-modal-border-width: 0.0625rem;
-  --bvi-modal-radius: 1rem;
+  --bvi-modal-radius: 0rem;
   --bvi-modal-shadow: 0 1.5rem 3.5rem -0.5rem rgba(0, 0, 0, 0.4);
   --bvi-modal-divider-color: var(--bvi-site-color);
   --bvi-modal-header-footer-padding: 1rem 1.25rem;
@@ -3176,5 +3176,3 @@ body .bvi-body .bvi-link.bvi-show {
     --bvi-panel-shadow: 0 1.125rem 3rem -.375rem color-mix(in oklch, #676f7b 12%, transparent);
   }
 }
-
-/*# sourceMappingURL=bvi.css.map */

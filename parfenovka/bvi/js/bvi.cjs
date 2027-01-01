@@ -1,6 +1,6 @@
 /*!
   * Button visually impaired - v2.1.0 https://bvi.isvek.ru
-  * Copyright 2014-2026 Oleg Korotenko <bvi@isvek.ru>.
+  * Copyright 2014-2027 Oleg Korotenko <bvi@isvek.ru>.
   * Licensed MIT (https://github.com/veks/button-visually-impaired-javascript/blob/master/LICENSE.md)
   */
 'use strict';
