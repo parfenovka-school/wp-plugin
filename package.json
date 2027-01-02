@@ -6,12 +6,13 @@
 	"scripts": {
 		"inst": "npm i",
 		"build": "grunt -v",
-		"preinstall": "bower install",
+		"preinstall": "npm i -D sass && bower install",
 		"test": "echo \"Error: no test specified\" && exit 1"
 	},
 	"author": "ProjectSoft <projectsoft2009@yandex.ru>",
 	"license": "MIT",
 	"devDependencies": {
+		"bvi": "^2.1.0",
 		"grunt": "^1.3.0",
 		"grunt-autoprefixer": "^3.0.4",
 		"grunt-cli": "^1.4.1",
@@ -24,13 +25,18 @@
 		"grunt-contrib-pug": "^3.0.0",
 		"grunt-group-css-media-queries": "^1.0.1",
 		"grunt-lineending": "^1.0.0",
+		"grunt-sass": "^4.1.0",
 		"grunt-terser": "^2.0.0",
-		"load-grunt-tasks": "^5.1.0"
+		"load-grunt-tasks": "^5.1.0",
+		"sass": "^2.3.0"
 	},
 	"dependencies": {
 		"less": "^4.2.0",
 		"less-plugin-autoprefix": "^2.0.0",
 		"less-plugin-clean-css": "^1.5.1",
 		"terser": "^5.51.4"
+	},
+	"allowScripts": {
+		"@parcel/watcher@2.6.0": true
 	}
 }

@@ -1,11 +1,13 @@
 module.exports = function(grunt) {
+	const sass = require('sass');
 	var path = require('path'),
 		gc = {
 			default: [
 				"clean:all",
-				"copy",
+				//"copy",
 				"concat",
 				"terser",
+				"sass",
 				"less",
 				"autoprefixer",
 				"group_css_media_queries",
@@ -27,17 +29,18 @@ module.exports = function(grunt) {
 			all: [
 				'parfenovka/js/',
 				'parfenovka/css/',
+				'parfenovka/bvi/',
 				'test/'
 			]
 		},
-		copy: {
-			main: {
-				expand: true,
-				cwd: 'src/bvi',
-				src: '**',
-				dest: 'parfenovka/bvi/',
-			},
-		},
+		//copy: {
+		//	main: {
+		//		expand: true,
+		//		cwd: 'src/bvi',
+		//		src: '**',
+		//		dest: 'parfenovka/bvi/',
+		//	},
+		//},
 		concat: {
 			options: {
 				separator: "\n",
@@ -96,6 +99,33 @@ module.exports = function(grunt) {
 						}
 					}
 				]
+			},
+			bvi: {
+				options: {
+					sourceMap: false,
+					compress: true,
+					mangle: true,
+					output: {
+						comments: false
+					}
+				},
+				files: {
+					'parfenovka/bvi/js/bvi.min.js': ['node_modules/bvi/dist/js/bvi.js']
+				}
+			},
+			bvi_readable: {
+				options: {
+					sourceMap: false,
+					compress: false,
+					mangle: false,
+					output: {
+						beautify: true,
+						comments: false
+					}
+				},
+    			files: {
+    				'parfenovka/bvi/js/bvi.js': ['node_modules/bvi/dist/js/bvi.js']
+    			}
 			}
 		},
 		less: {
@@ -150,6 +180,19 @@ module.exports = function(grunt) {
 				}
 			}
 		},
+		sass: {
+			bvi: {
+				options: {
+					implementation: sass,
+					loadPaths: ['node_modules'],
+					outputStyle: 'expanded',
+					sourceMap: false
+				},
+				files: {
+					'parfenovka/bvi/css/bvi.css': 'src/bvi.scss'
+				}
+			},
+		},
 		cssmin: {
 			options: {
 				mergeIntoShorthands: false,
@@ -157,6 +200,7 @@ module.exports = function(grunt) {
 			},
 			minify: {
 				files: {
+					'parfenovka/bvi/css/bvi.min.css' : ['parfenovka/bvi/css/bvi.css'],
 					'parfenovka/css/main.min.css' : ['parfenovka/css/main.css'],
 					'parfenovka/css/admin.min.css' : ['parfenovka/css/admin.css'],
 					'parfenovka/css/jquery.fancybox.min.css' : ['parfenovka/css/jquery.fancybox.css']

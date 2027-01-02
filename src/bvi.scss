@@ -1,0 +1,12 @@
+@use "bvi/src/scss/variables" with (
+	$link-border-color: #000000,
+	$link-border-width: .025rem,
+	$link-radius: 0rem,
+	$link-focus-width: .025rem,
+	$link-focus-offset: .025rem,
+	$link-active-inner-ring-width: .025rem,
+	$modal-radius: 0rem,
+	$panel-select-border-width: .025rem,
+	$panel-select-radius: 0rem
+);
+@use "bvi/src/scss/bvi";
