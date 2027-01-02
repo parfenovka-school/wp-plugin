@@ -117,20 +117,40 @@
 		}
 	});
 	document.addEventListener('DOMContentLoaded', function () {
+		// В этом списке все настройки BVI
 		new isvek.Bvi({
-			target: '.bvi-open',
-			theme: 'white',
+			// Видео, карты и т. д.
+			builtElements: true,
+			// Копирайтинг
+			copyright: false,
+			// Используемый шрифт
 			fontFamily: 'arial',
+			// Размер шрифта
 			fontSize: 16,
-			letterSpacing: 'normal',
-			lineHeight: 'normal',
+			// Изображения
 			images: 'true',
-			speech: false,
-			panelFixed: true,
-			panelHide: false,
-			reload: false,
+			// Язык
 			lang: 'ru-RU',
-			copyright: false
+			// межбуквенный интервал
+			letterSpacing: 'normal',
+			// межстрочный интервал
+			lineHeight: 'normal',
+			// Фиксация панели
+			panelFixed: true,
+			// Видимость панели
+			panelHide: false,
+			// Кнопка «Меню» для открытия панели
+			panelMenuOpen: false,
+			// Перезагружать страницу при включении/отключении плагина
+			reload: false,
+			// Включенная озвучка
+			speech: false,
+			// Используемый голос
+			speechVoice: '',
+			// Элемент включения плагина
+			target: '.bvi-open',
+			// Тема по умолчанию
+			theme: 'white'
 		});
 	});
 }(jQuery));
