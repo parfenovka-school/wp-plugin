@@ -4,7 +4,6 @@ module.exports = function(grunt) {
 		gc = {
 			default: [
 				"clean:all",
-				//"copy",
 				"concat",
 				"terser",
 				"sass",
@@ -33,14 +32,6 @@ module.exports = function(grunt) {
 				'test/'
 			]
 		},
-		//copy: {
-		//	main: {
-		//		expand: true,
-		//		cwd: 'src/bvi',
-		//		src: '**',
-		//		dest: 'parfenovka/bvi/',
-		//	},
-		//},
 		concat: {
 			options: {
 				separator: "\n",

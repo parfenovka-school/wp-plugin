@@ -2,14 +2,14 @@
 /**
  *
  * @link              https://github.com/parfenovka-school/wp-plugin
- * @since             1.0.1
+ * @since             1.1.0
  * @package           Parfenovka
  *
  * @wordpress-plugin
  * Plugin Name:       ГБОУ ООШ с. Парфёновка
  * Plugin URI:        https://github.com/parfenovka-school/wp-plugin
  * Description:       Плагин для сайта школы ГБОУ ООШ с. Парфёновка
- * Version:           1.0.1
+ * Version:           1.1.0
  * Author:            ProjectSoft
  * Author URI:        https://github.com/ProjectSoft-STUDIONIONS/
  * License:           GPL-2.0+
